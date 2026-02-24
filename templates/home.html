@@ -1,0 +1,99 @@
+{% extends 'departments/base.html' %}
+
+{% block title %}
+Home - College Student Portal
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="home-hero">
+    <h2>Welcome to College Student Portal</h2>
+    <p>Efficiently manage student records and information</p>
+</div>
+
+<!-- Main Content -->
+<div class="card">
+    <div class="section">
+        <h3>Student Management</h3>
+        <div class="link-section">
+            <div class="link-card">
+                <div class="icon">+</div>
+                <a href="{% url 'student_add' %}">Add New Student</a>
+                <p style="font-size: 0.9em; margin-top: 8px; opacity: 0.9;">Register a single student</p>
+            </div>
+
+            <div class="link-card">
+                <div class="icon">list</div>
+                <a href="{% url 'student_list' %}">View All Students</a>
+                <p style="font-size: 0.9em; margin-top: 8px; opacity: 0.9;">Browse all registered students</p>
+            </div>
+
+            <div class="link-card">
+                <div class="icon">bulk</div>
+                <a href="{% url 'bulk_add' %}">Add Multiple Students</a>
+                <p style="font-size: 0.9em; margin-top: 8px; opacity: 0.9;">Import batch of students</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Department Section -->
+<div class="card">
+    <div class="section">
+        <h3>View Students by Department</h3>
+        <div class="link-section">
+            <div class="link-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="icon">MCA</div>
+                <a href="/departments/MCA/">MCA Department</a>
+            </div>
+            <div class="link-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="icon">MBA</div>
+                <a href="/departments/MBA/">MBA Department</a>
+            </div>
+            <div class="link-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                <div class="icon">BCA</div>
+                <a href="/departments/BCA/">BCA Department</a>
+            </div>
+            <div class="link-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                <div class="icon">BBA</div>
+                <a href="/departments/BBA/">BBA Department</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="card">
+    <div class="section">
+        <h3>Features</h3>
+        <ul style="list-style: none; padding: 0;">
+            <li style="padding: 12px 0; border-bottom: 1px solid #ecf0f1; color: #2c3e50;">
+                <strong>Student Registration:</strong> Add individual or bulk students with validation
+            </li>
+            <li style="padding: 12px 0; border-bottom: 1px solid #ecf0f1; color: #2c3e50;">
+                <strong>Student Management:</strong> View, edit, and delete student records
+            </li>
+            <li style="padding: 12px 0; border-bottom: 1px solid #ecf0f1; color: #2c3e50;">
+                <strong>Department Organization:</strong> Browse students by department
+            </li>
+            <li style="padding: 12px 0; color: #2c3e50;">
+                <strong>Data Validation:</strong> Ensures data integrity across all operations
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Quick Start Section -->
+<div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+    <div class="section" style="color: white;">
+        <h3 style="color: white; border-bottom-color: white;">Quick Start</h3>
+        <p style="margin: 15px 0; color: rgba(255, 255, 255, 0.95);">
+            Begin by adding students to the system. You can add them individually or in bulk using the ModelFormSet feature 
+            which allows you to add multiple students at once.
+        </p>
+        <a href="{% url 'student_add' %}" class="btn btn-success">Start Adding Students</a>
+    </div>
+</div>
+
+{% endblock %}

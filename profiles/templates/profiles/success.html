@@ -1,0 +1,32 @@
+{% extends 'profiles/base.html' %}
+
+{% block title %}
+Form Submitted
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <div class="alert alert-success" style="text-align: center; padding: 20px; margin-bottom: 30px;">
+        <h2 style="color: #155724; margin-top: 0;">Form Submitted Successfully!</h2>
+    </div>
+
+    <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 30px;">
+        <h3 style="color: #2c3e50; border-bottom: 2px solid #27ae60; padding-bottom: 10px;">Submitted Information</h3>
+        
+        <table style="width: 100%; margin-top: 20px;">
+            {% for key, value in data.items %}
+            <tr>
+                <td style="padding: 12px; font-weight: bold; color: #2c3e50; width: 30%; border-bottom: 1px solid #ecf0f1; text-transform: capitalize;">{{ key }}:</td>
+                <td style="padding: 12px; color: #555; border-bottom: 1px solid #ecf0f1;">{{ value }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+    </div>
+</div>
+
+{% endblock %}

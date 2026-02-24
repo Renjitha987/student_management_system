@@ -1,0 +1,73 @@
+{% extends 'departments/base.html' %}
+
+{% block title %}
+Add Multiple Students
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Add Multiple Students</h2>
+    <p style="color: #7f8c8d; margin-bottom: 20px;">Add multiple students at once. Fill in as many forms as needed.</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if formset.non_form_errors %}
+            <div class="alert alert-error">
+                <strong>Form Errors:</strong>
+                <ul>
+                    {% for error in formset.non_form_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        {{ formset.management_form }}
+
+        {% for form in formset %}
+            <fieldset>
+                <legend>Student #{{ forloop.counter }}</legend>
+                
+                {% if form.non_field_errors %}
+                    <div class="alert alert-error">
+                        <ul>
+                            {% for error in form.non_field_errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    {% for field in form %}
+                        <div>
+                            {% if field.errors %}
+                                <div class="alert alert-error">
+                                    {{ field.label_tag }}
+                                    {{ field }}
+                                    <ul>
+                                        {% for error in field.errors %}
+                                            <li>{{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% else %}
+                                {{ field.label_tag }}
+                                {{ field }}
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </fieldset>
+        {% endfor %}
+
+        <div style="display: flex; gap: 10px; margin-top: 30px;">
+            <button type="submit" class="btn btn-success">Save All Students</button>
+            <a href="{% url 'student_list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

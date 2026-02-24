@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>
+        {% block title %}
+        College Student Management System
+        {% endblock %}
+    </title>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1>College Student Portal</h1>
+        
+        <!-- GLOBAL NAVIGATION -->
+        <nav>
+            <a href="/">Home</a>
+            <a href="#">Student Profile</a>
+        </nav>
+    </header>
+
+    <!-- Content Section -->
+    <main>
+        {% block content %}
+        <!-- Page specific content will appear here -->
+        {% endblock %}
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2026 College Management System | Built with Django</p>
+    </footer>
+</body>
+</html>

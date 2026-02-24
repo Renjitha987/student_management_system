@@ -1,0 +1,45 @@
+{% extends 'profiles/base.html' %}
+
+{% block title %}
+Student Profile
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Student Details</h2>
+    <p style="color: #7f8c8d; margin-bottom: 20px;">View student profile information</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Name</strong></td>
+                <td>{{ student.student_name }}</td>
+            </tr>
+            <tr>
+                <td><strong>Register Number</strong></td>
+                <td>{{ student.register_number }}</td>
+            </tr>
+            <tr>
+                <td><strong>Year of Study</strong></td>
+                <td>Year {{ student.year_of_study }}</td>
+            </tr>
+            <tr>
+                <td><strong>Department</strong></td>
+                <td>{{ student.department }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="margin-top: 30px;">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'departments/base.html' %}
+
+{% block title %}
+Student Saved
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <div class="alert alert-success" style="text-align: center; padding: 20px; margin-bottom: 30px;">
+        <h2 style="color: #155724; margin-top: 0;">Student Saved Successfully!</h2>
+    </div>
+
+    <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 30px;">
+        <h3 style="color: #2c3e50; border-bottom: 2px solid #27ae60; padding-bottom: 10px;">Student Details</h3>
+        
+        <table style="width: 100%; margin-top: 20px;">
+            <tr>
+                <td style="padding: 12px; font-weight: bold; color: #2c3e50; width: 30%; border-bottom: 1px solid #ecf0f1;">Name:</td>
+                <td style="padding: 12px; color: #555; border-bottom: 1px solid #ecf0f1;">{{ student.name }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 12px; font-weight: bold; color: #2c3e50; border-bottom: 1px solid #ecf0f1;">Register Number:</td>
+                <td style="padding: 12px; color: #555; border-bottom: 1px solid #ecf0f1;">{{ student.register_number }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 12px; font-weight: bold; color: #2c3e50; border-bottom: 1px solid #ecf0f1;">Department:</td>
+                <td style="padding: 12px; color: #555; border-bottom: 1px solid #ecf0f1;">{{ student.department }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 12px; font-weight: bold; color: #2c3e50;">Year of Study:</td>
+                <td style="padding: 12px; color: #555;">Year {{ student.year }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+        <a href="{% url 'student_add' %}" class="btn btn-success">Add Another Student</a>
+        <a href="{% url 'student_list' %}" class="btn btn-primary">View All Students</a>
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+    </div>
+</div>
+
+{% endblock %}

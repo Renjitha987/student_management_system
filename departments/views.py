@@ -3,6 +3,10 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import Student
 from .forms import StudentModelForm
 from django.forms import modelformset_factory
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from rest_framework import status
+from .serializers import StudentSerializer
 
 class DepartmentStudentListView(View):
 
@@ -95,3 +99,54 @@ def student_bulk_add_view(request):
         "departments/student_bulk_add.html",
         {"formset": formset}
     )
+
+
+@api_view(['GET', 'POST'])
+def student_api_list(request):
+
+    if request.method == 'GET':
+        students = Student.objects.all()
+        serializer = StudentSerializer(students, many=True)
+        return Response(serializer.data)
+
+    serializer = StudentSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['GET', 'PUT', 'DELETE'])
+def student_api_detail(request, pk):
+
+    try:
+        student = Student.objects.get(pk=pk)
+    except Student.DoesNotExist:
+        return Response({"error": "Student not found"}, status=404)
+
+
+    # GET → retrieve single student
+    if request.method == 'GET':
+
+        serializer = StudentSerializer(student)
+        return Response(serializer.data)
+
+
+    # PUT → update student
+    elif request.method == 'PUT':
+
+        serializer = StudentSerializer(student, data=request.data)
+
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+
+        return Response(serializer.errors, status=400)
+
+
+    # DELETE → remove student
+    elif request.method == 'DELETE':
+
+        student.delete()
+        return Response({"message": "Student deleted successfully"})

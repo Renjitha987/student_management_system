@@ -1,6 +1,8 @@
 from django.urls import path
 from .views import (
     DepartmentStudentListView,
+    student_api_detail,
+    student_api_list,
     student_create_view,
     student_list_view,
     student_update_view,
@@ -25,7 +27,11 @@ urlpatterns = [
     # bulk add
     path("bulk-add/", student_bulk_add_view, name="bulk_add"),
 
-    # ⭐ department filter (ALWAYS LAST)
+    path('api/students/', student_api_list, name='api_students'),
+
+    path('api/students/<int:pk>/', student_api_detail, name='api_student_detail'),
+
+    # department filter (always last)
     path("<str:dept_name>/", DepartmentStudentListView.as_view(), name="department_students"),
 ]
 

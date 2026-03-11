@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'students',
     'profiles',
     'departments',
+    'rest_framework',
 ]
 
 MIDDLEWARE = [
